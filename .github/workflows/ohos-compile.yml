@@ -31,7 +31,9 @@ concurrency:
 
 jobs:
   compile:
-    runs-on: macos-latest
+    # macos-latest currently resolves to a busy ARM pool for this public fork.
+    # Use the explicitly supported Intel label to avoid that pool.
+    runs-on: macos-15-intel
     timeout-minutes: 45
     env:
       FLUTTER_OHOS_TAG: 3.47.9-ohos-1.0.0
