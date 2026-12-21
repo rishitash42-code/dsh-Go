@@ -163,9 +163,9 @@ jobs:
           test -f "$HOME/.cache/dsh-ohos-node-headers/node_api.h"
 
           # 2. Verified prebuilt OHOS arm64-v8a native libs from public bootstrap release
+          # The bootstrap asset is published by the upstream project, not by
+          # forks that use this workflow for a personal package id.
           gh release download "${NATIVE_BOOTSTRAP_TAG}" \
-            # The bootstrap asset is published by the upstream project, not by
-            # forks that use this workflow for a personal package id.
             --repo "ccch1mneyyy/dsh-Go" \
             --pattern "${NATIVE_BOOTSTRAP_ASSET}" \
             --dir "$work"
