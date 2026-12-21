@@ -31,9 +31,8 @@ concurrency:
 
 jobs:
   compile:
-    # macos-latest currently resolves to a busy ARM pool for this public fork.
-    # Use the explicitly supported Intel label to avoid that pool.
-    runs-on: macos-15-intel
+    # oh-flutter ships an arm64 Dart binary; use the explicit Apple Silicon label.
+    runs-on: macos-15
     timeout-minutes: 45
     env:
       FLUTTER_OHOS_TAG: 3.47.9-ohos-1.0.0
